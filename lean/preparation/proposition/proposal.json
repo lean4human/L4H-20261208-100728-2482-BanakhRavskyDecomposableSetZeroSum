@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be an abelian group and let $D\\subseteq G$ be a finite nonempty set",
+      "id": "group-and-set",
+      "lean_fragment": "∀ (G : Type u) [AddCommGroup G] (D : Finset G),\n    D.Nonempty",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$D\\subseteq D+D$, where $D+D=\\{x+y:x,y\\in D\\}$",
+      "id": "self-sumset",
+      "lean_fragment": "(∀ d ∈ D, ∃ x ∈ D, ∃ y ∈ D, d = x + y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\varnothing\\ne Z\\subseteq D,\\qquad \\sum_{z\\in Z} z=0",
+      "id": "zero-sum-subset",
+      "lean_fragment": "∃ Z : Finset G, Z ⊆ D ∧ Z.Nonempty ∧ Z.sum id = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if $z(D)$ is the least size of a nonempty zero-sum subset of $D$ and is $|D|+1$ when no such subset exists, must $z(D)\\le |D|$?",
+      "id": "minimum-cardinality-reformulation",
+      "lean_fragment": "∃ Z : Finset G, Z ⊆ D ∧ Z.Nonempty ∧ Z.sum id = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-53f626a1bb8b0a6f44fc512875e18427b9fb428c",
+  "reading": {
+    "en": {
+      "contribution": "The target states the affirmative proposition for Problems 1 and 4. The finite-set witness gives the upper bound on z(D), and that bound rules out the fallback value in the absence of a witness.",
+      "credit": "Taras Banakh and Alex Ravsky state the general question and its reformulation in arXiv:1903.03577v3. The introduction credits Gjergji Zaimi with posing the real case on MathOverflow in 2010. Vsevolod F. Lev, János Nagy and Péter Pál Pach gave a complete affirmative answer in Theorem 1 of arXiv:2101.02586v1.",
+      "motivation": "A decomposition of each element gives additive relations in D. The question asks whether those relations force a nonempty subset whose distinct members sum to zero in every abelian group.",
+      "statement": "Let $G$ be an abelian group and let $D\\subseteq G$ be a finite nonempty set with $D\\subseteq D+D$, where $D+D=\\{x+y:x,y\\in D\\}$. Must there exist a subset $Z$ satisfying\n\n$$\n\\varnothing\\ne Z\\subseteq D,\\qquad \\sum_{z\\in Z} z=0.\n$$\n\nEquivalently, if $z(D)$ is the least size of a nonempty zero-sum subset of $D$ and is $|D|+1$ when no such subset exists, must $z(D)\\le |D|$?",
+      "title": "Banakh–Ravsky Problems 1 and 4 on zero-sum subsets of decomposable sets"
+    },
+    "zh": {
+      "contribution": "Lean 目标陈述问题 1 和 4 的肯定命题。存在所求子集时，其基数至多为集合的基数，因此满足问题 4 的上界。反过来，该上界排除了没有见证时的默认值。",
+      "credit": "Taras Banakh 与 Alex Ravsky 在 arXiv:1903.03577v3 中陈述一般问题及其改述。引言将实数特例归于 Gjergji Zaimi 2010 年的 MathOverflow 帖子。Vsevolod F. Lev、János Nagy 与 Péter Pál Pach 在 arXiv:2101.02586v1 定理 1 给出完整的肯定答案。",
+      "motivation": "每个元素都能分解为集合内两个元素之和。原题问这一条件能否在任意阿贝尔群中保证存在由互不相同的元素组成的非空零和子集。",
+      "statement": "设 $G$ 为阿贝尔群，$D\\subseteq G$ 是满足 $D\\subseteq D+D$ 的非空有限集，其中 $D+D=\\{x+y:x,y\\in D\\}$。是否必有子集 $Z$ 满足\n\n$$\n\\varnothing\\ne Z\\subseteq D,\\qquad \\sum_{z\\in Z} z=0.\n$$\n\n等价地，令 $z(D)$ 为 $D$ 的非空零和子集的最小基数，若不存在这样的子集则令 $z(D)=|D|+1$。是否必有 $z(D)\\le |D|$？",
+      "title": "可分解集的零和子集（Banakh–Ravsky 问题 1 和 4）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-100728-2482-BanakhRavskyDecomposableSetZeroSum",
+  "review_scope": {
+    "boundary_cases": "Repeated summands x = y and the witness Z = D are allowed. The two nonemptiness requirements exclude the empty input and empty witness.",
+    "correspondence": {
+      "conclusion": "There exists a nonempty Z contained in D whose sum is zero.",
+      "correspondence": "The exact Finset quantifiers implement Problem 1. The size of any witness is at most D.card, and z(D) = D.card + 1 precisely when there is no witness.",
+      "definitions": "Decomposability is nonemptiness plus inclusion in the self-sumset. The witness is a finite subset and its sum is the sum of its members.",
+      "hypotheses": "The group is abelian, D is finite and nonempty, and every d in D is a sum of two members of D.",
+      "reviewer": "site-review-xwl4T1AML2hALPpQ0UHI209yFyhK3jtS9sovkEQL9oU",
+      "scope": "The target includes the full group range of Problems 1 and 4. Problems 5 and 6 concern sharper bounds and Problem 9 classifies an equality case.",
+      "source_statement": "arXiv:1903.03577v3, §1, Problem 1 on p. 1 and Problem 4 on p. 2, with the definitions of decomposability and z(D)."
+    },
+    "dependencies": "The frozen Target.lean imports Mathlib.Algebra.BigOperators.Group.Finset.Basic. It elaborates with the pinned Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "Arbitrary universe-polymorphic additive commutative groups and finite subsets of their carrier.",
+    "nonvacuity": "In each abelian group D = {0} satisfies both hypotheses and admits itself as witness.",
+    "preparer": "site-publication-53f626a1bb8b0a6f44fc512875e18427b9fb428c",
+    "reviewer": "site-review-xwl4T1AML2hALPpQ0UHI209yFyhK3jtS9sovkEQL9oU",
+    "source_sha256": "faef2eba8855a4b5a798b79ebdc27e8d30f035eab2701f4c123755dad8c0dcb3",
+    "target_digest": "e7bd887ea50551cbdba4fda3fc844ab79ea286a42f34c2ec39432705f2f6638a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Taras Banakh",
+      "Alex Ravsky"
+    ],
+    "locator": "§1, p. 1, definition of decomposability and Problem 1. §1, p. 2, definition of z(D) and Problem 4, expressly stated as a reformulation.",
+    "path": "README.md",
+    "prior_credit": "Banakh and Ravsky state the general question in Problem 1 and explicitly reformulate it in Problem 4. Gjergji Zaimi posted the real-number special case on MathOverflow on 2 March 2010. Vsevolod F. Lev, János Nagy and Péter Pál Pach give a complete affirmative answer in Theorem 1 of arXiv:2101.02586v1. Their definition of sum-full is precisely D ⊆ D + D and permits equal summands.",
+    "revision": "53f626a1bb8b0a6f44fc512875e18427b9fb428c",
+    "sha256": "faef2eba8855a4b5a798b79ebdc27e8d30f035eab2701f4c123755dad8c0dcb3"
+  },
+  "source_digest": "faef2eba8855a4b5a798b79ebdc27e8d30f035eab2701f4c123755dad8c0dcb3",
+  "sources": {
+    "README.md": {
+      "sha256": "faef2eba8855a4b5a798b79ebdc27e8d30f035eab2701f4c123755dad8c0dcb3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\nuniverse u\n\n/-- The affirmative answer to Banakh–Ravsky Problems 1 and 4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type u) [AddCommGroup G] (D : Finset G),\n    D.Nonempty →\n    (∀ d ∈ D, ∃ x ∈ D, ∃ y ∈ D, d = x + y) →\n    ∃ Z : Finset G, Z ⊆ D ∧ Z.Nonempty ∧ Z.sum id = 0\n",
+    "state": "preparing",
+    "target_digest": "e7bd887ea50551cbdba4fda3fc844ab79ea286a42f34c2ec39432705f2f6638a"
+  },
+  "target_id": "proposition"
+}

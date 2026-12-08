@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Groups may be finite or infinite, with or without torsion. D may be a singleton.",
+      "clause": "group-and-set",
+      "conclusion": "The existence assertion applies to each such D after its decomposability hypothesis.",
+      "definitions": "Finset G represents finite subsets without repetitions. AddCommGroup supplies the commutative group law.",
+      "dependencies": "The universe parameter is generic and no Fintype instance on G is assumed.",
+      "hypotheses": "The definition of decomposable includes nonemptiness. D.Nonempty requires a member.",
+      "nonvacuity": "The finite set {0} is decomposable in every abelian group.",
+      "quantifiers": "Problems 1 and 4 range over every abelian group and every finite decomposable subset.",
+      "scope_and_credit": "Banakh and Ravsky state this general formulation in §1, pp. 1–2. Zaimi’s 2010 post concerns real sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witnesses may coincide as in the paper’s cyclic examples. A summand may also equal d.",
+      "clause": "self-sumset",
+      "conclusion": "The existential conclusion requires a zero-sum subset of this same D.",
+      "definitions": "Pointwise membership in the self-sumset is exactly representability by x + y with x and y in D.",
+      "dependencies": "Only addition and finite-set membership occur in this clause.",
+      "hypotheses": "The hypothesis requires the inclusion D ⊆ D + D.",
+      "nonvacuity": "If 0 ∈ D then each d admits the decomposition d = d + 0.",
+      "quantifiers": "For each d in D two witnesses in D may be chosen independently.",
+      "scope_and_credit": "The definition precedes Problem 1 in §1, p. 1. Lev, Nagy and Pach use the same inclusion in their sum-full definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The subset may equal D. Example 2 yields cyclic cases in which D itself is the only possible nonempty witness.",
+      "clause": "zero-sum-subset",
+      "conclusion": "One nonempty subset of D has sum zero, as asked in Problem 1.",
+      "definitions": "Finset.sum id adds the distinct members of Z exactly once.",
+      "dependencies": "The sum is the standard Mathlib finite sum in the given commutative group.",
+      "hypotheses": "The enclosing implications carry D.Nonempty and the self-sumset condition.",
+      "nonvacuity": "If 0 ∈ D, the singleton {0} supplies a witness.",
+      "quantifiers": "There exists a finite subset Z for each eligible D. Finiteness follows also from Z ⊆ D.",
+      "scope_and_credit": "This is the affirmative proposition from Problem 1. Lev, Nagy and Pach prove it in Theorem 1 of arXiv:2101.02586v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fallback is strictly above D.card. Equality z(D) = D.card is allowed.",
+      "clause": "minimum-cardinality-reformulation",
+      "conclusion": "A witness gives z(D) ≤ Z.card ≤ D.card. Conversely z(D) ≤ D.card excludes the fallback and yields a witness.",
+      "definitions": "z(D) is the minimum cardinality among nonempty zero-sum subsets, with the fallback D.card + 1.",
+      "dependencies": "This equivalence uses finite cardinality and the author’s explicit fallback convention.",
+      "hypotheses": "D remains finite, nonempty and contained in its self-sumset.",
+      "nonvacuity": "The set {0} yields z(D) = D.card = 1.",
+      "quantifiers": "Problem 4 uses the same universal quantifiers on G and D as Problem 1.",
+      "scope_and_credit": "The sentence before Problem 4, §1, p. 2, explicitly calls it a reformulation of Problem 1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "84b09e8993a5161938ee5724dad131fb03bfc2d8f8d65e0fa00386b216b5308f",
+  "repository": "lean4human/L4H-20261208-100728-2482-BanakhRavskyDecomposableSetZeroSum",
+  "reviewer_operation": "site-review-xwl4T1AML2hALPpQ0UHI209yFyhK3jtS9sovkEQL9oU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The English frozen manuscript, the Chinese publication content and the immutable Lean target agree with the full abelian-group question in Banakh–Ravsky v3. The authors’ §1 definition permits equal summands, and Example 2 confirms that the subset may be all of D. The definition of z(D) and its strict fallback make Problem 4 equivalent to the existence of the witness formalized in Problem 1. The original paper poses the general question and gives partial results including the two-subset identity of Theorem 11. The later Theorem 1 of Lev, Nagy and Pach gives the full affirmative written proof using the zero–one row-sum lemma.",
+  "source_digest": "faef2eba8855a4b5a798b79ebdc27e8d30f035eab2701f4c123755dad8c0dcb3",
+  "target_id": "proposition"
+}

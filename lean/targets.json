@@ -24,6 +24,30 @@
           "value": "这个问题考察逐元素的二项分解条件能否在任意阿贝尔群中保证存在由互不相同元素组成的非空零和子集，也涵盖有挠元的群。"
         }
       },
+      "review": {
+        "boundary_cases": "Repeated summands x = y and the witness Z = D are allowed. The two nonemptiness requirements exclude the empty input and empty witness.",
+        "correspondence": {
+          "conclusion": "There exists a nonempty Z contained in D whose sum is zero.",
+          "correspondence": "The exact Finset quantifiers implement Problem 1. The size of any witness is at most D.card, and z(D) = D.card + 1 precisely when there is no witness.",
+          "definitions": "Decomposability is nonemptiness plus inclusion in the self-sumset. The witness is a finite subset and its sum is the sum of its members.",
+          "hypotheses": "The group is abelian, D is finite and nonempty, and every d in D is a sum of two members of D.",
+          "reviewer": "site-review-xwl4T1AML2hALPpQ0UHI209yFyhK3jtS9sovkEQL9oU",
+          "scope": "The target includes the full group range of Problems 1 and 4. Problems 5 and 6 concern sharper bounds and Problem 9 classifies an equality case.",
+          "source_statement": "arXiv:1903.03577v3, §1, Problem 1 on p. 1 and Problem 4 on p. 2, with the definitions of decomposability and z(D)."
+        },
+        "dependencies": "The frozen Target.lean imports Mathlib.Algebra.BigOperators.Group.Finset.Basic. It elaborates with the pinned Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "Arbitrary universe-polymorphic additive commutative groups and finite subsets of their carrier.",
+        "evidence": {
+          "audit_sha256": "c2495b218f8963de5f1b91e7de56bbd1086ac16f708da7dee9066c4c0579378e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "84b09e8993a5161938ee5724dad131fb03bfc2d8f8d65e0fa00386b216b5308f"
+        },
+        "nonvacuity": "In each abelian group D = {0} satisfies both hypotheses and admits itself as witness.",
+        "preparer": "site-publication-53f626a1bb8b0a6f44fc512875e18427b9fb428c",
+        "reviewer": "site-review-xwl4T1AML2hALPpQ0UHI209yFyhK3jtS9sovkEQL9oU",
+        "source_sha256": "faef2eba8855a4b5a798b79ebdc27e8d30f035eab2701f4c123755dad8c0dcb3",
+        "target_digest": "e7bd887ea50551cbdba4fda3fc844ab79ea286a42f34c2ec39432705f2f6638a"
+      },
       "source": {
         "authors": [
           "Taras Banakh",
@@ -35,7 +59,7 @@
         "revision": "53f626a1bb8b0a6f44fc512875e18427b9fb428c",
         "sha256": "faef2eba8855a4b5a798b79ebdc27e8d30f035eab2701f4c123755dad8c0dcb3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e7bd887ea50551cbdba4fda3fc844ab79ea286a42f34c2ec39432705f2f6638a"
     }
   }
