@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-100728-2482-BanakhRavskyDecomposableSetZeroSum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be an abelian group and let $D\\subseteq G$ be a finite nonempty set with $D\\subseteq D+D$, where $D+D=\\{x+y:x,y\\in D\\}$. Must there exist a subset $Z$ satisfying\n\n$$\n\\varnothing\\ne Z\\subseteq D,\\qquad \\sum_{z\\in Z} z=0.\n$$\n\nEquivalently, if $z(D)$ is the least size of a nonempty zero-sum subset of $D$ and is $|D|+1$ when no such subset exists, must $z(D)\\le |D|$?",
+          "title": "Banakh–Ravsky Problems 1 and 4 on zero-sum subsets of decomposable sets",
+          "value": "The question tests whether the existence of a two-term decomposition for every element forces a nonempty zero-sum subset in every abelian group, including groups with torsion."
+        },
+        "zh": {
+          "statement": "设 $G$ 为阿贝尔群，$D\\subseteq G$ 是满足 $D\\subseteq D+D$ 的非空有限集，其中 $D+D=\\{x+y:x,y\\in D\\}$。是否必有子集 $Z$ 满足\n\n$$\n\\varnothing\\ne Z\\subseteq D,\\qquad \\sum_{z\\in Z} z=0.\n$$\n\n等价地，令 $z(D)$ 为 $D$ 的非空零和子集的最小基数，若不存在这样的子集则令 $z(D)=|D|+1$。是否必有 $z(D)\\le |D|$？",
+          "title": "可分解集的零和子集（Banakh–Ravsky 问题 1 和 4）",
+          "value": "这个问题考察逐元素的二项分解条件能否在任意阿贝尔群中保证存在由互不相同元素组成的非空零和子集，也涵盖有挠元的群。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Taras Banakh",
+          "Alex Ravsky"
+        ],
+        "locator": "§1, p. 1, definition of decomposability and Problem 1. §1, p. 2, definition of z(D) and Problem 4, expressly stated as a reformulation.",
+        "path": "README.md",
+        "prior_credit": "Banakh and Ravsky state the general question in Problem 1 and explicitly reformulate it in Problem 4. Gjergji Zaimi posted the real-number special case on MathOverflow on 2 March 2010. Vsevolod F. Lev, János Nagy and Péter Pál Pach give a complete affirmative answer in Theorem 1 of arXiv:2101.02586v1. Their definition of sum-full is precisely D ⊆ D + D and permits equal summands.",
+        "revision": "53f626a1bb8b0a6f44fc512875e18427b9fb428c",
+        "sha256": "faef2eba8855a4b5a798b79ebdc27e8d30f035eab2701f4c123755dad8c0dcb3"
+      },
+      "state": "preparing",
+      "target_digest": "e7bd887ea50551cbdba4fda3fc844ab79ea286a42f34c2ec39432705f2f6638a"
+    }
+  }
 }
